@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Career Path Recommender</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background-color: #f4f4f4; }
+    form { background: #fff; padding: 20px; border-radius: 10px; width: 500px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    label { font-weight: bold; display: block; margin-top: 15px; }
+    input, select { width: 100%; padding: 8px; margin-top: 5px; }
+    button { margin-top: 20px; padding: 10px; width: 100%; background: #007BFF; color: white; border: none; font-size: 16px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <h2 style="text-align: center;">Computer Science Career Recommender</h2>
+
+  <form action="/predict" method="POST">
+    <label for="name">Full Name:</label>
+    <input type="text" name="name" required>
+
+    <label for="gpa">GPA (e.g. 3.25):</label>
+    <input type="number" name="gpa" step="0.01" min="0" max="4" required>
+
+    <label for="preferred_area">Preferred Area in Tech:</label>
+    <select name="preferred_area" required>
+      <option value="ai">Artificial Intelligence / Data Science</option>
+      <option value="web">Web Development</option>
+      <option value="networking">Networking / Cybersecurity</option>
+      <option value="mobile">Mobile App Development</option>
+      <option value="database">Database Management</option>
+      <option value="general">Undecided / General Interest</option>
+    </select>
+
+    <label for="programming_skill">Programming Skill (0-5):</label>
+    <input type="number" name="programming_skill" min="1" max="5" required>
+
+    <label for="communication_skill">Communication Skill (0-5):</label>
+    <input type="number" name="communication_skill" min="1" max="5" required>
+
+    <label for="problem_solving">Problem Solving Ability (0-5):</label>
+    <input type="number" name="problem_solving" min="1" max="5" required>
+
+    <label for="interest_software">Interest in Building Software (0-5):</label>
+    <input type="number" name="interest_software" min="1" max="5" required>
+
+    <label for="interest_data">Interest in Data/AI (0-5):</label>
+    <input type="number" name="interest_data" min="1" max="5" required>
+
+    <label for="interest_networking">Interest in Networking/Security (0-5):</label>
+    <input type="number" name="interest_networking" min="1" max="5" required>
+
+    <button type="submit">Get Career Recommendation</button>
+  </form>
+</body>
+</html>
